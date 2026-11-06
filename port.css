@@ -1,0 +1,495 @@
+
+/* ==================================
+   1. GLOBAL SETTINGS
+================================== */
+
+:root {
+    --red: #ff3548;
+    --gold: #ffc857;
+    --cyan: #63e6ff;
+    --bg: #070910;
+    --text: #f4f7ff;
+    --muted: #aab3c8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* ==================================
+   2. 3D BACKGROUND
+================================== */
+
+#space {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+      linear-gradient(
+        rgba(4,6,13,.75),
+        rgba(4,6,13,.85)
+      ),
+      url("face.png") center/cover no-repeat;
+}
+
+
+
+@keyframes float {
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+
+/* ==================================
+   3. NAVBAR
+================================== */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 7%;
+
+    background: #070910bb;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 25px;
+}
+
+/* ==================================
+   4. SECTION SETTINGS
+================================== */
+
+section {
+    padding: 110px 7%;
+}
+
+
+.hero-profile {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+/* Quantum portal */
+.hero-profile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        transparent,
+        #00f7ff,
+        #7b2cff,
+        #ff3548,
+        transparent
+    );
+    filter: blur(4px);
+    animation: portalSpin 4s linear infinite;
+}
+
+/* Inner portal */
+.hero-profile::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: #070910;
+    z-index: 1;
+}
+
+.hero-profile img {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    border: 2px solid #63e6ff;
+    box-shadow: 0 0 30px #63e6ff;
+
+    animation: quantumTeleport 6s ease-in-out infinite;
+}
+
+@keyframes portalSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes quantumTeleport {
+    0%, 78%, 100% {
+        opacity: 1;
+        filter: none;
+        transform: scale(1) rotateY(0);
+        clip-path: circle(50%);
+        box-shadow: 0 0 30px #63e6ff;
+    }
+
+    82% {
+        opacity: .7;
+        filter: hue-rotate(90deg) blur(2px);
+        transform: scale(.8) rotateY(90deg);
+        clip-path: circle(35%);
+    }
+
+    86% {
+        opacity: .2;
+        filter: hue-rotate(180deg) blur(8px);
+        transform: scale(.4) rotateY(180deg);
+        clip-path: circle(10%);
+    }
+
+    90% {
+        opacity: 0;
+        transform: scale(0) rotateY(360deg);
+    }
+
+    94% {
+        opacity: .8;
+        filter: hue-rotate(270deg);
+        transform: scale(1.2) rotateY(0);
+        clip-path: circle(60%);
+    }
+}
+
+
+@keyframes profileFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -15px; }
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    letter-spacing: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    margin: 25px 0;
+    line-height: 1;
+}
+
+.accent {
+    color: var(--red);
+}
+
+.section-title {
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.section-lead {
+    margin-bottom: 35px;
+}
+
+/* ==================================
+   5. BUTTONS
+================================== */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 22px;
+
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+
+    background: #ffffff0c;
+    border: 1px solid #ffffff33;
+
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: linear-gradient(120deg, #ff3548, #a9152b);
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #ff354855;
+}
+
+/* ==================================
+   6. CARDS
+================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 28px;
+
+    background: #111624cc;
+    border: 1px solid #ffffff18;
+    border-radius: 16px;
+
+    backdrop-filter: blur(12px);
+
+    transform-style: preserve-3d;
+    transition: transform .2s, border-color .3s;
+}
+
+.card:hover {
+    border-color: var(--red);
+}
+
+.card h3 {
+    margin: 15px 0;
+}
+
+.icon {
+    font-size: 35px;
+}
+
+/* ==================================
+   7. ABOUT SECTION
+================================== */
+
+.about-box {
+    padding: 30px;
+
+    background: #111624cc;
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+}
+
+/* ==================================
+   8. SKILL PROGRESS ANIMATION
+================================== */
+
+.skills-box {
+    margin-top: 25px;
+}
+
+.skill {
+    margin: 22px 0;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+}
+
+.skill-info span {
+    color: #dce4f5;
+}
+
+.skill-track {
+    height: 10px;
+    background: #ffffff15;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    width: 0;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        var(--red),
+        var(--gold),
+        var(--cyan)
+    );
+
+    box-shadow: 0 0 15px #ff354855;
+
+    transition: width 1.5s ease;
+}
+
+.skill-fill.animate {
+    width: var(--level);
+}
+
+/* ==================================
+   9. PROJECT SECTION
+================================== */
+
+.project-card {
+    min-height: 250px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-card a {
+    color: var(--gold);
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+/* ==================================
+   10. CONTACT SECTION
+================================== */
+
+.contact-box {
+    max-width: 700px;
+    padding: 35px;
+
+    background: #111624cc;
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+}
+
+/* ==================================
+   11. SCROLL REVEAL
+================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================================
+   12. FOOTER
+================================== */
+
+footer {
+    text-align: center;
+    padding: 30px;
+
+    color: var(--muted);
+    border-top: 1px solid #ffffff15;
+}
+
+/* ==================================
+   13. RESPONSIVE DESIGN
+================================== */
+
+@media(max-width: 800px) {
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    nav {
+        display: none;
+
+        position: absolute;
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+        padding: 25px;
+
+        background: #080b14;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 90px 5%;
+    }
+
+    .section-title {
+        font-size: 35px;
+    }
+}
