@@ -228,40 +228,10 @@ section {
 }
 
 /* portal ring: colour streak + tick marks + two comets */
-.hero-profile::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background:
-        conic-gradient(from var(--comet-a),
-            transparent 0deg, #fff 12deg, transparent 12.5deg,
-            transparent 180deg, #fff 192deg, transparent 192.5deg),
-        repeating-conic-gradient(from var(--tick-a),
-            rgba(255,255,255,.6) 0 1.2deg, transparent 1.2deg 6deg),
-        conic-gradient(from var(--portal-a),
-            transparent, #00f7ff, #7b2cff, #ff3548, transparent);
 
-    filter: drop-shadow(0 0 14px #00f7ff99);
-
-    animation:
-        ringIgnite  1.6s cubic-bezier(.2,1.4,.4,1) backwards,
-        portalSpin  4s linear infinite,
-        tickSpin   14s linear infinite,
-        cometSpin  2.4s linear infinite,
-        portalSurge 6s ease-in-out var(--loop-delay) infinite;
-}
 
 /* dark disc inside the ring */
-.hero-profile::after {
-    content: "";
-    position: absolute;
-    inset: 10px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #0b0f1d 55%, #070910);
-    z-index: 1;
-    animation: fadeIn .8s ease .3s backwards;
-}
+
 
 .hero-profile img {
     width: 260px;
@@ -273,9 +243,6 @@ section {
     border: 2px solid #63e6ff;
     box-shadow: 0 0 30px #63e6ff;
 
-    animation:
-        photoMaterialize 1.5s cubic-bezier(.22,.8,.3,1) .35s backwards,
-        quantumTeleport 6s ease-in-out var(--loop-delay) infinite;
 }
 
 /* ================= PROFILE KEYFRAMES ================= */
